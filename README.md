@@ -2,10 +2,12 @@
 
 DSH 客户端插件。在会话右侧栏打开一个「页面批注」标签页，读取**工作区里的任意 HTML 文件**并渲染；在页面上选中一段文字即可写批注；点「发送到当前对话」时，整组批注合并成一条消息发回当前会话，Agent 据此改稿。
 
+仓库地址：<https://github.com/bbzhi177/dsh-page-annotator>
+
 ## 安装
 
-1. 拿到本目录（或解压发布包）。
-2. 打开 DSH → **插件（Plugins）** 页 → **添加插件 / Add plugin** → 选择本目录。
+1. 从 [Releases](https://github.com/bbzhi177/dsh-page-annotator/releases) 下载最新的 `.tgz`（或克隆本仓库），解开到本机。
+2. 打开 DSH → **插件（Plugins）** 页 → **添加插件 / Add plugin** → 选择解压出的目录。
 3. 重启 DSH（客户端插件需要重新加载），会话右侧栏出现「页面批注」标签页。
 
 也可以让 Agent 安装：`plugin_manager` `action: install_bundle`，`target` 填本目录的绝对路径。
@@ -50,6 +52,18 @@ client.js           # 浏览器端：读取文件、渲染 iframe、选区测量
 locale/{zh,en}.json # 插件页显示名与描述
 icon.svg            # 插件图标
 ```
+
+## 更新与发布
+
+- 本仓库就是插件源码；改完直接提交并推 `main`。
+- 发布新版本：把 `package.json` 的 `version` 加一，提交后打 tag：
+
+  ```bash
+  git tag v1.0.1 && git push origin v1.0.1
+  ```
+
+  推送 tag 后 GitHub Actions（`.github/workflows/release.yml`）会检查语法、`npm pack` 并把 `.tgz` 挂到 Release；`check.yml` 在每次 push 时跑语法与清单检查。
+- 本地重新打包：`./scripts/pack.sh`（输出 tgz 和 zip）。
 
 ## 许可
 
